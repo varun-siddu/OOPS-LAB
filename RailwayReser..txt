@@ -1,0 +1,136 @@
+import java.util.Scanner;
+
+class SeatAlreadyBookedException extends Exception {
+    SeatAlreadyBookedException(String msg) {
+        super(msg);
+    }
+}
+
+class Reservation {
+    boolean seats[] = new boolean[5];
+
+    void reserveSeat(int seat) throws SeatAlreadyBookedException {
+
+        if (seat < 1 || seat > 5) {
+            throw new ArithmeticException();
+        }
+
+        if (seats[seat - 1]) {
+            throw new SeatAlreadyBookedException("Seat already booked!");
+        }
+
+        seats[seat - 1] = true;
+        System.out.println("Ticket booked successfully!");
+    }
+}
+
+public class RailwayReservation {
+    public static void main(String args[]) {
+
+        Scanner sc = new Scanner(System.in);
+        Reservation r = new Reservation();
+	boolean booked=false; 
+        String choice = "yes";
+
+        while (choice.equalsIgnoreCase("yes")) {
+
+            try {
+                System.out.print("\nEnter passenger name: ");
+                String name = sc.nextLine();
+
+                System.out.println("Passenger: " + name);
+
+                
+                while (true) {
+                    System.out.print("Enter seat number (1-5): ");
+                    int seat = sc.nextInt();
+
+                    try {
+                        r.reserveSeat(seat);
+			booked=true;
+                        break;
+                    }
+                    catch (SeatAlreadyBookedException e) {
+                        System.out.println(e.getMessage());
+                        System.out.println("Please choose another seat.");
+                    }
+                }
+            }
+
+            catch (ArithmeticException e) {
+                System.out.println("Invalid seat number!");
+            }
+
+            catch (java.util.InputMismatchException e) {
+                System.out.println("Please enter a valid number!");
+            }
+
+            finally {
+    		if (booked) {
+        		System.out.println("Transaction completed successfully.");
+   		 }
+    		else {
+        System.out.println("Transaction could not be completed.");
+   	 }
+}
+
+           
+
+            // Validate yes/no choice
+            do {
+                System.out.print("\nBook another ticket? (yes/no): ");
+                choice = sc.nextLine();
+
+                if (!choice.equalsIgnoreCase("yes") &&
+                    !choice.equalsIgnoreCase("no")) {
+
+                    System.out.println(
+                        "Invalid choice! Please enter yes or no."
+                    );
+                }
+
+            } while (!choice.equalsIgnoreCase("yes") &&
+                     !choice.equalsIgnoreCase("no"));
+        }
+
+        System.out.println("\nThank you for using Railway Reservation System!");
+        sc.close();
+    }
+}
+-------------------------------------------------------------------------------------------
+
+OUTPUT:--
+
+Enter passenger name: Rahul
+Passenger: Rahul
+Enter seat number (1-5): 2
+Ticket booked successfully!
+Transaction completed successfully.
+
+Book another ticket? (yes/no): 
+Invalid choice! Please enter yes or no.
+
+Book another ticket? (yes/no): yes
+
+Enter passenger name: Arun
+Passenger: Arun
+Enter seat number (1-5): 2
+Seat already booked!
+Please choose another seat.
+Enter seat number (1-5): 4
+Ticket booked successfully!
+Transaction completed successfully.
+
+Book another ticket? (yes/no): no
+
+Thank you for using Railway Reservation System!
+
+
+
+
+
+
+
+
+
+   
