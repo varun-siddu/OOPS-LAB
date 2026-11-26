@@ -1,0 +1,99 @@
+import java.util.Scanner;
+
+class StringOperations {
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        String validDomain = "bmsce.ac.in";
+
+        // Accept email address
+        System.out.print("Enter student email address: ");
+        String email = sc.nextLine();
+
+        // 1. Find length
+        System.out.println("Length of email: " + email.length());
+
+        // 2. Extract username
+        int pos = email.indexOf('@');
+        String username = email.substring(0, pos);
+        System.out.println("Username: " + username);
+
+        // 3. Extract and compare domain
+        String domain = email.substring(pos + 1);
+        System.out.println("Domain: " + domain);
+
+        if (domain.equalsIgnoreCase(validDomain))
+            System.out.println("Belongs to BMSCE");
+        else
+            System.out.println("Does not belong to BMSCE");
+
+        // 4. Convert email to lowercase
+        String lowerEmail = email.toLowerCase();
+        System.out.println("Lowercase email: " + lowerEmail);
+
+        // 5. Check prefix
+        System.out.print("Enter student registration number: ");
+        String prefix = sc.nextLine();
+
+        if (email.startsWith(prefix))
+            System.out.println("Email starts with the given prefix");
+        else
+            System.out.println("Email does not start with the given prefix");
+
+        // 6. Check valid domain at the end
+        if (email.toLowerCase().endsWith(validDomain))
+            System.out.println("Email ends with the valid domain");
+        else
+            System.out.println("Email does not end with the valid domain");
+
+        // 7. Replace domain
+        String newEmail = email.replace(validDomain, "cse.bmsce.ac.in");
+        System.out.println("Updated email: " + newEmail);
+
+        // 8. Check whether email contains a sequence
+        System.out.print("Enter a character or sequence to search: ");
+        String search = sc.nextLine();
+
+        if (email.contains(search))
+            System.out.println("Email contains the given sequence");
+        else
+            System.out.println("Email does not contain the given sequence");
+
+        // 9. Remove leading and trailing spaces
+        String trimmedEmail = email.trim();
+        System.out.println("Trimmed email: " + trimmedEmail);
+
+        // 10. Compare two email addresses ignoring case
+        System.out.print("Enter another email address: ");
+        String email2 = sc.nextLine();
+
+        if (email.trim().equalsIgnoreCase(email2.trim()))
+            System.out.println("Both email addresses are identical");
+        else
+            System.out.println("Email addresses are different");
+
+        sc.close();
+    }
+}
+
+---------------------------------------------------------------------------
+OUTPUT:--
+Enter student email address: 1BM24CS001@bmsce.ac.in
+Length of email: 21
+Username: 1BM24CS001
+Domain: bmsce.ac.in
+Belongs to BMSCE
+Lowercase email: 1bm24cs001@bmsce.ac.in
+
+Enter student registration number: 1BM24CS001
+Email starts with the given prefix
+Email ends with the valid domain
+Updated email: 1BM24CS001@cse.bmsce.ac.in
+
+Enter a character or sequence to search: CS
+Email contains the given sequence
+Trimmed email: 1BM24CS001@bmsce.ac.in
+
+Enter another email address: 1bm24cs001@bmsce.ac.in
+Both email addresses are identical
